@@ -1,0 +1,31 @@
+<odoo>
+    <!-- Create root menu -->
+    <menuitem id="menu_hello_world_root" name="Hello World"/>
+
+    <!-- Create simple action that points to a view -->
+    <record id="action_hello_world" model="ir.actions.act_window">
+        <field name="name">Hello World</field>
+        <field name="res_model">ir.ui.view</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_hello_world_message"/>
+    </record>
+
+    <!-- Submenu that triggers the action -->
+    <menuitem id="menu_hello_world_action"
+              name="Open Hello"
+              parent="menu_hello_world_root"
+              action="action_hello_world"/>
+
+    <!-- Dummy form view just to display Hello World -->
+    <record id="view_hello_world_message" model="ir.ui.view">
+        <field name="name">hello.world.message</field>
+        <field name="model">ir.ui.view</field>
+        <field name="arch" type="xml">
+            <form string="Hello">
+                <sheet>
+                    <h1>Hello, World!</h1>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
